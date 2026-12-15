@@ -138,5 +138,15 @@
   "deleteConfirm": { "message": "Удалить этот снимок из локальной истории?" },
   "newCapture": { "message": "Новый снимок" },
   "openSource": { "message": "Открыть исходную страницу" },
-  "captureDetails": { "message": "$1 × $2 пкс · $3" }
+  "captureDetails": { "message": "$1 × $2 пкс · $3" },
+  "appearance": { "message": "Оформление" },
+  "themeSystem": { "message": "Системная" },
+  "themeLight": { "message": "Светлая" },
+  "themeDark": { "message": "Тёмная" },
+  "share": { "message": "Поделиться" },
+  "tapToShare": { "message": "Нажмите, чтобы поделиться" },
+  "saveToApp": { "message": "Сохранить в приложение" },
+  "savedToApp": { "message": "Сохранено в приложение PageStitch" },
+  "inspector": { "message": "Инспектор" },
+  "safariShortcutsHint": { "message": "Горячие клавиши можно настроить в Safari → Настройки → Расширения." }
 }

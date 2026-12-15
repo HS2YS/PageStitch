@@ -138,5 +138,15 @@
   "deleteConfirm": { "message": "Delete this capture from local history?" },
   "newCapture": { "message": "New capture" },
   "openSource": { "message": "Open source page" },
-  "captureDetails": { "message": "$1 × $2 px · $3" }
+  "captureDetails": { "message": "$1 × $2 px · $3" },
+  "appearance": { "message": "Appearance" },
+  "themeSystem": { "message": "System" },
+  "themeLight": { "message": "Light" },
+  "themeDark": { "message": "Dark" },
+  "share": { "message": "Share" },
+  "tapToShare": { "message": "Tap to share" },
+  "saveToApp": { "message": "Save to PageStitch App" },
+  "savedToApp": { "message": "Saved to PageStitch App" },
+  "inspector": { "message": "Inspector" },
+  "safariShortcutsHint": { "message": "Keyboard shortcuts can be customized in Safari Settings → Extensions." }
 }

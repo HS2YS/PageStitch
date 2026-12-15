@@ -1,10 +1,17 @@
-import { localizeDocument } from "../shared/i18n.js";
+import { localizeDocument, message } from "../shared/i18n.js";
+import {
+  isIOSContext,
+  isSafari,
+  supportsDownloads
+} from "../shared/platform.js";
 import { getSettings, setSettings } from "../shared/settings.js";
+import { applyTheme, initTheme } from "../shared/theme.js";
 
 const form = document.querySelector("#settings-form");
 const quality = document.querySelector("#jpeg-quality");
 const qualityOutput = document.querySelector("#quality-output");
 const toast = document.querySelector("#toast");
+const shortcutsHint = document.querySelector("#shortcuts-hint");
 let toastTimer = null;
 
 function showToast() {
@@ -19,8 +26,34 @@ function updateQualityOutput() {
   qualityOutput.textContent = `${Math.round(Number(quality.value) * 100)}%`;
 }
 
+function applyCapabilities() {
+  const safari = isSafari();
+  const ios = isIOSContext();
+  const hasDownloads = supportsDownloads();
+
+  for (const el of document.querySelectorAll('[data-capability="downloads"]')) {
+    el.hidden = !hasDownloads;
+  }
+  for (const el of document.querySelectorAll('[data-capability="autoDownload"]')) {
+    el.hidden = safari;
+  }
+  for (const el of document.querySelectorAll('[data-capability="toolbarAction"]')) {
+    el.hidden = ios;
+  }
+  for (const el of document.querySelectorAll('[data-capability="shortcutsSection"]')) {
+    el.hidden = ios;
+  }
+  for (const el of document.querySelectorAll('[data-capability="chromeShortcuts"]')) {
+    el.hidden = safari;
+  }
+  if (safari && !ios && shortcutsHint) {
+    shortcutsHint.textContent = message("safariShortcutsHint");
+  }
+}
+
 async function save() {
   const values = Object.fromEntries(new FormData(form));
+  applyTheme(values.theme);
   await setSettings({
     format: values.format,
     jpegQuality: Number(values.jpegQuality),
@@ -32,6 +65,7 @@ async function save() {
     keepHistory: Number(values.keepHistory),
     downloadSubfolder: values.downloadSubfolder,
     toolbarAction: values.toolbarAction,
+    theme: values.theme,
     saveAs: form.elements.saveAs.checked,
     autoDownload: form.elements.autoDownload.checked
   });
@@ -39,6 +73,9 @@ async function save() {
 }
 
 localizeDocument();
+applyCapabilities();
+await initTheme();
+
 const settings = await getSettings();
 form.elements.format.value = settings.format;
 form.elements.jpegQuality.value = settings.jpegQuality;
@@ -50,6 +87,7 @@ form.elements.fileNameTemplate.value = settings.fileNameTemplate;
 form.elements.keepHistory.value = String(settings.keepHistory);
 form.elements.downloadSubfolder.value = settings.downloadSubfolder;
 form.elements.toolbarAction.value = settings.toolbarAction;
+form.elements.theme.value = settings.theme || "system";
 form.elements.saveAs.checked = settings.saveAs;
 form.elements.autoDownload.checked = settings.autoDownload;
 updateQualityOutput();

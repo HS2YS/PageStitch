@@ -1,6 +1,5 @@
 import {
   CAPTURE_MODE,
-  MAX_SINGLE_CANVAS_AREA,
   MAX_SINGLE_CANVAS_HEIGHT
 } from "../shared/constants.js";
 import {
@@ -16,10 +15,23 @@ import {
   rectanglesIntersect,
   translateAnnotation
 } from "../shared/annotations.js";
+import {
+  copyPngToClipboard,
+  downloadBlob as downloadFileBlob,
+  shareFiles,
+  supportsFileSharing
+} from "../shared/export-io.js";
 import { localizeDocument, message } from "../shared/i18n.js";
+import { saveCaptureToNativeApp } from "../shared/native-bridge.js";
 import { buildPdfFromJpegs } from "../shared/pdf.js";
 import { chooseLowEnergyRow } from "../shared/pagination.js";
+import {
+  isSafari,
+  maxSingleCanvasAreaForContext,
+  supportsNativeMessaging
+} from "../shared/platform.js";
 import { getSettings } from "../shared/settings.js";
+import { initTheme } from "../shared/theme.js";
 import {
   buildFilename,
   bytesToHumanSize,
@@ -72,6 +84,13 @@ const elements = {
   pdfMetadata: document.querySelector("#pdf-metadata"),
   exportSummary: document.querySelector("#export-summary"),
   download: document.querySelector("#download-button"),
+  exportCopy: document.querySelector("#export-copy-button"),
+  share: document.querySelector("#share-button"),
+  tapShare: document.querySelector("#tap-share-button"),
+  saveApp: document.querySelector("#save-app-button"),
+  inspectorToggle: document.querySelector("#inspector-toggle"),
+  inspectorPanel: document.querySelector("#inspector-panel"),
+  inspectorBackdrop: document.querySelector("#inspector-backdrop"),
   textDialog: document.querySelector("#text-dialog"),
   textForm: document.querySelector("#text-form"),
   textInput: document.querySelector("#text-input"),
@@ -98,6 +117,7 @@ const state = {
   saveTimer: null,
   toastTimer: null,
   exporting: false,
+  pendingShareFiles: null,
   previewObserver: null
 };
 
@@ -740,25 +760,18 @@ async function renderRegion(region, targetWidth = region.width) {
 }
 
 function maximumPartHeight(width) {
+  const maxArea = maxSingleCanvasAreaForContext();
   return Math.max(
     1,
-    Math.min(MAX_SINGLE_CANVAS_HEIGHT, Math.floor(MAX_SINGLE_CANVAS_AREA / width))
+    Math.min(MAX_SINGLE_CANVAS_HEIGHT, Math.floor(maxArea / width))
   );
 }
 
 async function downloadBlob(blob, filename, saveAs) {
-  const url = URL.createObjectURL(blob);
-  await chrome.downloads.download({
-    url,
-    filename,
-    saveAs,
-    conflictAction: "uniquify"
-  });
-  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  await downloadFileBlob(blob, filename, { saveAs });
 }
 
-async function exportImage(format, quality) {
-  const settings = await getSettings();
+async function buildImageExportParts(format, quality, settings) {
   const region = getExportRegion();
   const partHeight = maximumPartHeight(region.width);
   const partCount = Math.ceil(region.height / partHeight);
@@ -766,6 +779,7 @@ async function exportImage(format, quality) {
   const extension = format === "jpeg" ? "jpg" : "png";
   const baseFilename = buildFilename(settings.fileNameTemplate, state.session, extension);
   const stem = baseFilename.slice(0, -(extension.length + 1));
+  const parts = [];
 
   for (let index = 0; index < partCount; index += 1) {
     const current = {
@@ -776,18 +790,32 @@ async function exportImage(format, quality) {
     };
     const canvas = await renderRegion(current);
     const blob = await canvasToBlob(canvas, mime, quality);
+    canvas.width = 0;
+    canvas.height = 0;
     const filename = partCount === 1
       ? baseFilename
       : `${stem}-${String(index + 1).padStart(2, "0")}.${extension}`;
-    await downloadBlob(
+    parts.push({
       blob,
-      withDownloadSubfolder(filename, settings.downloadSubfolder),
-      settings.saveAs && partCount === 1
-    );
+      filename,
+      downloadPath: withDownloadSubfolder(filename, settings.downloadSubfolder),
+      mime,
+      format,
+      width: current.width,
+      height: current.height
+    });
   }
+  return parts;
+}
 
-  showToast(partCount > 1
-    ? message("exportParts", [String(partCount)])
+async function exportImage(format, quality) {
+  const settings = await getSettings();
+  const parts = await buildImageExportParts(format, quality, settings);
+  for (const part of parts) {
+    await downloadBlob(part.blob, part.downloadPath, settings.saveAs && parts.length === 1);
+  }
+  showToast(parts.length > 1
+    ? message("exportParts", [String(parts.length)])
     : message("exportReady"));
 }
 
@@ -897,8 +925,7 @@ async function planPdfPageRegions(region, idealPageHeight) {
   return regions;
 }
 
-async function exportPdf(quality) {
-  const settings = await getSettings();
+async function buildPdfExportPart(quality, settings) {
   const region = getExportRegion();
   const pagePoints = pdfPageSize(elements.pdfFormat.value, elements.pdfOrientation.value);
   const pixelRatio = 2;
@@ -927,10 +954,10 @@ async function exportPdf(quality) {
 
     if (includeMetadata) {
       context.fillStyle = "#172033";
-      context.font = `700 ${12 * pixelRatio}px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+      context.font = `700 ${12 * pixelRatio}px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif`;
       context.fillText(state.session.title || "Capture", margin, margin + 12 * pixelRatio);
       context.fillStyle = "#667085";
-      context.font = `${8 * pixelRatio}px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+      context.font = `${8 * pixelRatio}px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif`;
       context.fillText(compactUrl(state.session.url), margin, margin + 27 * pixelRatio);
       context.textAlign = "right";
       context.fillText(
@@ -948,11 +975,15 @@ async function exportPdf(quality) {
 
     context.drawImage(contentCanvas, margin, margin + headerHeight);
     context.fillStyle = "#98a2b3";
-    context.font = `${7 * pixelRatio}px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+    context.font = `${7 * pixelRatio}px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif`;
     context.textAlign = "center";
     context.fillText(`${index + 1} / ${pageCount}`, pageWidth / 2, pageHeight - 11 * pixelRatio);
 
     const blob = await canvasToBlob(pageCanvas, "image/jpeg", quality);
+    contentCanvas.width = 0;
+    contentCanvas.height = 0;
+    pageCanvas.width = 0;
+    pageCanvas.height = 0;
     pages.push({
       width: pageWidth,
       height: pageHeight,
@@ -964,15 +995,22 @@ async function exportPdf(quality) {
     pageWidth: pagePoints.width,
     pageHeight: pagePoints.height
   });
-  const filename = withDownloadSubfolder(
-    buildFilename(settings.fileNameTemplate, state.session, "pdf"),
-    settings.downloadSubfolder
-  );
-  await downloadBlob(
-    new Blob([pdf], { type: "application/pdf" }),
+  const filename = buildFilename(settings.fileNameTemplate, state.session, "pdf");
+  return {
+    blob: new Blob([pdf], { type: "application/pdf" }),
     filename,
-    settings.saveAs
-  );
+    downloadPath: withDownloadSubfolder(filename, settings.downloadSubfolder),
+    mime: "application/pdf",
+    format: "pdf",
+    width: region.width,
+    height: region.height
+  };
+}
+
+async function exportPdf(quality) {
+  const settings = await getSettings();
+  const part = await buildPdfExportPart(quality, settings);
+  await downloadBlob(part.blob, part.downloadPath, settings.saveAs);
   showToast(message("exportReady"));
 }
 
@@ -987,11 +1025,15 @@ async function copyCapture() {
   }
   elements.copy.disabled = true;
   try {
-    const canvas = await renderRegion(region);
-    const blob = await canvasToBlob(canvas, "image/png");
-    await navigator.clipboard.write([
-      new ClipboardItem({ "image/png": blob })
-    ]);
+    await copyPngToClipboard(async () => {
+      const canvas = await renderRegion(region);
+      try {
+        return await canvasToBlob(canvas, "image/png");
+      } finally {
+        canvas.width = 0;
+        canvas.height = 0;
+      }
+    });
     showToast(message("copied"));
   } catch (error) {
     showToast(error.message || message("captureFailed"));
@@ -1006,6 +1048,13 @@ function updateExportVisibility() {
     element.hidden = format !== "pdf";
   }
   elements.exportQualityRow.hidden = format === "png";
+  const safari = isSafari();
+  if (elements.exportCopy) {
+    const showCopyCta = safari && format !== "pdf";
+    elements.exportCopy.hidden = !showCopyCta;
+    elements.download.classList.toggle("primary-button", !showCopyCta);
+    elements.download.classList.toggle("secondary-button", showCopyCta);
+  }
   const region = getExportRegion();
   const formatName = format.toUpperCase().replace("JPEG", "JPG");
   elements.exportSummary.textContent = `${region.width} × ${region.height} px · ${formatName}`;
@@ -1013,20 +1062,73 @@ function updateExportVisibility() {
 
 async function openExportDialog() {
   const settings = await getSettings();
+  state.pendingShareFiles = null;
   elements.exportFormat.value = settings.format;
   elements.exportQuality.value = settings.jpegQuality;
   elements.exportQualityOutput.value = `${Math.round(settings.jpegQuality * 100)}%`;
   elements.pdfFormat.value = settings.pdfFormat;
   elements.pdfOrientation.value = settings.pdfOrientation;
   elements.pdfMetadata.checked = settings.pdfMetadata;
+  if (elements.share) elements.share.hidden = !supportsFileSharing();
+  if (elements.tapShare) elements.tapShare.hidden = true;
+  if (elements.saveApp) elements.saveApp.hidden = !supportsNativeMessaging();
   updateExportVisibility();
   elements.exportDialog.showModal();
+}
+
+async function buildCurrentExportParts() {
+  const settings = await getSettings();
+  const format = elements.exportFormat.value;
+  const quality = Number(elements.exportQuality.value);
+  if (format === "pdf") {
+    return [await buildPdfExportPart(quality, settings)];
+  }
+  return buildImageExportParts(format, quality, settings);
+}
+
+function setExportButtonsDisabled(disabled) {
+  elements.download.disabled = disabled;
+  if (elements.exportCopy) elements.exportCopy.disabled = disabled;
+  if (elements.share) elements.share.disabled = disabled;
+  if (elements.saveApp) elements.saveApp.disabled = disabled;
+}
+
+async function performExportCopy() {
+  if (state.exporting) return;
+  const region = getExportRegion();
+  if (
+    region.height > maximumPartHeight(region.width) ||
+    region.height > MAX_SINGLE_CANVAS_HEIGHT
+  ) {
+    showToast(message("copyTooLarge"));
+    return;
+  }
+  state.exporting = true;
+  setExportButtonsDisabled(true);
+  try {
+    await copyPngToClipboard(async () => {
+      const canvas = await renderRegion(region);
+      try {
+        return await canvasToBlob(canvas, "image/png");
+      } finally {
+        canvas.width = 0;
+        canvas.height = 0;
+      }
+    });
+    showToast(message("copied"));
+    elements.exportDialog.close();
+  } catch (error) {
+    showToast(error.message || message("captureFailed"));
+  } finally {
+    state.exporting = false;
+    setExportButtonsDisabled(false);
+  }
 }
 
 async function performExport() {
   if (state.exporting) return;
   state.exporting = true;
-  elements.download.disabled = true;
+  setExportButtonsDisabled(true);
   const original = elements.download.innerHTML;
   elements.download.textContent = "…";
   try {
@@ -1042,8 +1144,97 @@ async function performExport() {
     showToast(error.message || message("captureFailed"));
   } finally {
     state.exporting = false;
-    elements.download.disabled = false;
+    setExportButtonsDisabled(false);
     elements.download.innerHTML = original;
+  }
+}
+
+async function performShareExport() {
+  if (state.exporting) return;
+  state.exporting = true;
+  setExportButtonsDisabled(true);
+  try {
+    const parts = await buildCurrentExportParts();
+    const files = parts.map((part) => new File([part.blob], part.filename, { type: part.mime }));
+    const result = await shareFiles(files, state.session.title || "PageStitch");
+    if (result.gestureRequired) {
+      state.pendingShareFiles = files;
+      if (elements.tapShare) elements.tapShare.hidden = false;
+      if (elements.share) elements.share.hidden = true;
+      showToast(message("tapToShare"));
+      return;
+    }
+    if (result.shared) {
+      elements.exportDialog.close();
+    }
+  } catch (error) {
+    showToast(error.message || message("captureFailed"));
+  } finally {
+    state.exporting = false;
+    setExportButtonsDisabled(false);
+  }
+}
+
+async function performTapShare() {
+  if (!state.pendingShareFiles?.length) return;
+  const files = state.pendingShareFiles;
+  state.pendingShareFiles = null;
+  if (elements.tapShare) elements.tapShare.hidden = true;
+  if (elements.share) elements.share.hidden = !supportsFileSharing();
+  try {
+    const result = await shareFiles(files, state.session.title || "PageStitch");
+    if (result.shared) {
+      elements.exportDialog.close();
+    }
+  } catch (error) {
+    showToast(error.message || message("captureFailed"));
+  }
+}
+
+async function performSaveToNativeApp() {
+  if (state.exporting) return;
+  state.exporting = true;
+  setExportButtonsDisabled(true);
+  const original = elements.saveApp?.innerHTML || "";
+  if (elements.saveApp) elements.saveApp.textContent = "…";
+  try {
+    const parts = await buildCurrentExportParts();
+    for (let index = 0; index < parts.length; index += 1) {
+      const part = parts[index];
+      const suffix = parts.length > 1 ? `-${index + 1}` : "";
+      await saveCaptureToNativeApp({
+        id: `${state.session.id}${suffix}`,
+        title: parts.length > 1
+          ? `${state.session.title || "Capture"} (${index + 1}/${parts.length})`
+          : (state.session.title || "Capture"),
+        url: state.session.url || "",
+        filename: part.filename,
+        mimeType: part.mime,
+        format: part.format,
+        width: part.width,
+        height: part.height,
+        createdAt: state.session.createdAt,
+        blob: part.blob,
+        thumbnailBlob: index === 0 ? state.session.thumbnail : null
+      });
+    }
+    showToast(message("savedToApp"));
+    elements.exportDialog.close();
+  } catch (error) {
+    showToast(error.message || message("captureFailed"));
+  } finally {
+    state.exporting = false;
+    setExportButtonsDisabled(false);
+    if (elements.saveApp) elements.saveApp.innerHTML = original;
+  }
+}
+
+function setInspectorOpen(open) {
+  if (!elements.inspectorPanel) return;
+  elements.inspectorPanel.classList.toggle("is-open", open);
+  if (elements.inspectorBackdrop) elements.inspectorBackdrop.hidden = !open;
+  if (elements.inspectorToggle) {
+    elements.inspectorToggle.setAttribute("aria-expanded", String(open));
   }
 }
 
@@ -1106,6 +1297,15 @@ function setupEventHandlers() {
     elements.exportQualityOutput.value = `${Math.round(Number(elements.exportQuality.value) * 100)}%`;
   });
   elements.download.addEventListener("click", performExport);
+  elements.exportCopy?.addEventListener("click", performExportCopy);
+  elements.share?.addEventListener("click", performShareExport);
+  elements.tapShare?.addEventListener("click", performTapShare);
+  elements.saveApp?.addEventListener("click", performSaveToNativeApp);
+  elements.inspectorToggle?.addEventListener("click", () => {
+    const isOpen = elements.inspectorPanel?.classList.contains("is-open");
+    setInspectorOpen(!isOpen);
+  });
+  elements.inspectorBackdrop?.addEventListener("click", () => setInspectorOpen(false));
 
   elements.textDialog.addEventListener("close", () => {
     if (
@@ -1191,6 +1391,7 @@ function setupEventHandlers() {
 
 async function initialize() {
   localizeDocument();
+  await initTheme();
   const id = new URLSearchParams(location.search).get("id");
   if (!id) {
     elements.loading.hidden = true;
@@ -1268,7 +1469,7 @@ async function initialize() {
   if (session.truncated) {
     showToast(message("captureTruncated"));
   }
-  if (new URLSearchParams(location.search).get("auto") === "1") {
+  if (new URLSearchParams(location.search).get("auto") === "1" && !isSafari()) {
     await exportWithDefaults();
   }
 }

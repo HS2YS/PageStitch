@@ -1,0 +1,18 @@
+// Shared build configuration for PageStitch (iOS, iPadOS, macOS).
+// Override signing team locally in safari/Config/Local.xcconfig (gitignored).
+
+APP_BUNDLE_IDENTIFIER = com.pagestitch.PageStitch
+EXTENSION_BUNDLE_IDENTIFIER = $(APP_BUNDLE_IDENTIFIER).Extension
+
+// Platform-specific App Group identifiers (Apple requires TeamIdentifierPrefix on macOS App Sandbox).
+APP_GROUP_IDENTIFIER[sdk=iphoneos*] = group.$(APP_BUNDLE_IDENTIFIER)
+APP_GROUP_IDENTIFIER[sdk=iphonesimulator*] = group.$(APP_BUNDLE_IDENTIFIER)
+APP_GROUP_IDENTIFIER[sdk=macosx*] = $(TeamIdentifierPrefix)group.$(APP_BUNDLE_IDENTIFIER)
+
+MARKETING_VERSION = 0.5.0
+CURRENT_PROJECT_VERSION = 1
+
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+MACOSX_DEPLOYMENT_TARGET = 14.0
+
+#include? "Local.xcconfig"

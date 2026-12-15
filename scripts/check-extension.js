@@ -14,7 +14,11 @@ function filesUnder(directory) {
   for (const entry of readdirSync(directory)) {
     const path = join(directory, entry);
     const relativePath = relative(root, path);
-    if ([".git", "node_modules", "dist"].some((part) => relativePath.split("/").includes(part))) {
+    if (
+      [".git", "node_modules", "dist", ".build", "DerivedData"].some((part) => relativePath.split("/").includes(part)) ||
+      relativePath === "safari" ||
+      relativePath.startsWith("safari/")
+    ) {
       continue;
     }
     if (statSync(path).isDirectory()) {
@@ -175,6 +179,34 @@ if (manifest && english) {
   for (const permission of allowedPermissions) {
     if (!manifest.permissions?.includes(permission)) {
       fail(`manifest.json is missing expected permission: ${permission}`);
+    }
+  }
+}
+
+const safariManifestPath = join(
+  root,
+  "safari",
+  "PageStitch",
+  "Shared (Extension)",
+  "Resources",
+  "manifest.json"
+);
+if (manifest && existsSync(safariManifestPath)) {
+  const safariManifest = parseJson(safariManifestPath);
+  if (safariManifest) {
+    if (safariManifest.version !== manifest.version) {
+      fail("Safari manifest.json version differs from root manifest.json.");
+    }
+    if ("minimum_chrome_version" in safariManifest || "minimum_opera_version" in safariManifest) {
+      fail("Safari manifest.json must not declare Chromium minimum version keys.");
+    }
+    for (const forbidden of ["offscreen", "downloads", "unlimitedStorage"]) {
+      if (safariManifest.permissions?.includes(forbidden)) {
+        fail(`Safari manifest.json must not declare Chrome-only permission: ${forbidden}`);
+      }
+    }
+    if (!safariManifest.permissions?.includes("nativeMessaging")) {
+      fail("Safari manifest.json must include nativeMessaging permission.");
     }
   }
 }

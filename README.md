@@ -1,6 +1,6 @@
 # PageStitch
 
-PageStitch is a privacy-first Chrome and Opera extension for capturing, editing, and exporting complete web pages. It is an original implementation with no accounts, uploads, analytics, or paid feature gates.
+PageStitch is a privacy-first Chrome, Opera, and Safari (macOS, iOS, iPadOS) extension for capturing, editing, and exporting complete web pages. It is an original implementation with no accounts, uploads, analytics, or paid feature gates.
 
 ## Features
 
@@ -41,13 +41,15 @@ step-by-step command-line build instructions.
 
 ```sh
 npm run verify
-npm run package
+npm run package:all
+npm run test:swift
 ```
 
-`npm run package` creates two minimal, integrity-checked archives:
+`npm run package` creates Chrome and Opera store archives (`dist/pagestitch-<version>-chrome.zip` and `dist/pagestitch-<version>-opera.zip`). `npm run sync:safari` (included in `npm run package:all`) generates the Safari Manifest V3 config and syncs runtime files into `safari/PageStitch/Shared (Extension)/Resources/`.
 
-- `dist/pagestitch-<version>-chrome.zip`
-- `dist/pagestitch-<version>-opera.zip`
+### Safari (macOS, iOS, iPadOS)
+
+Open `safari/PageStitch/PageStitch.xcodeproj` in Xcode to build and run either the `PageStitch (macOS)` or `PageStitch (iOS)` scheme (universal iPhone/iPad + macOS SwiftUI companion app with App Group settings sync and local capture gallery). Configure your signing Team ID in `safari/Config/Local.xcconfig` (gitignored) or directly in Xcode Signing & Capabilities.
 
 Use `npm run package:chrome` or `npm run package:opera` to build one target. The Opera archive replaces Chrome's minimum-version field with `minimum_opera_version: "95"`. Store archives contain runtime files and the required MIT license notice; source documentation, tests, and packaging scripts are excluded.
 
