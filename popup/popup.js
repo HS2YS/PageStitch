@@ -1,6 +1,8 @@
 import { CAPTURE_MODE, MESSAGE } from "../shared/constants.js";
 import { listSessions } from "../shared/db.js";
 import { localizeDocument, message } from "../shared/i18n.js";
+import { isIOSContext, openExtensionOptions } from "../shared/platform.js";
+import { initTheme } from "../shared/theme.js";
 import { bytesToHumanSize } from "../shared/utils.js";
 
 const elements = {
@@ -17,7 +19,9 @@ const elements = {
   recentTitle: document.querySelector("#recent-title"),
   recentMeta: document.querySelector("#recent-meta"),
   emptyRecent: document.querySelector("#empty-recent"),
-  settingsButton: document.querySelector("#settings-button")
+  settingsButton: document.querySelector("#settings-button"),
+  libraryButton: document.querySelector("#library-button"),
+  shortcutHint: document.querySelector("#shortcut-hint")
 };
 
 let thumbnailUrl = null;
@@ -66,13 +70,14 @@ async function startCapture(mode) {
   renderState({ status: mode === CAPTURE_MODE.REGION ? "selecting" : "preparing", progress: 0 });
   const response = await chrome.runtime.sendMessage({
     type: MESSAGE.START_CAPTURE,
-    mode
+    mode,
+    fromPopup: true
   });
   if (response?.error) {
     renderState({ status: "error", error: response.error });
     return;
   }
-  if (response?.consentRequired) {
+  if (response?.consentRequired || isIOSContext()) {
     window.close();
     return;
   }
@@ -109,7 +114,11 @@ elements.cancelButton.addEventListener("click", async () => {
 });
 
 elements.settingsButton.addEventListener("click", () => {
-  chrome.runtime.openOptionsPage();
+  openExtensionOptions();
+});
+
+elements.libraryButton?.addEventListener("click", () => {
+  chrome.tabs.create({ url: chrome.runtime.getURL("library/library.html") });
 });
 
 chrome.runtime.onMessage.addListener((request) => {
@@ -122,7 +131,12 @@ addEventListener("unload", () => {
   if (thumbnailUrl) URL.revokeObjectURL(thumbnailUrl);
 });
 
+if (elements.shortcutHint && isIOSContext()) {
+  elements.shortcutHint.hidden = true;
+}
+
 localizeDocument();
+await initTheme();
 const response = await chrome.runtime.sendMessage({ type: MESSAGE.GET_STATE }).catch(() => null);
 renderState(response?.state || { status: "idle" });
 await loadRecentCapture();

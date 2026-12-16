@@ -3,6 +3,7 @@ import {
   PRIVACY_CONSENT_VERSION
 } from "../shared/constants.js";
 import { localizeDocument, message } from "../shared/i18n.js";
+import { initTheme } from "../shared/theme.js";
 
 const enableButton = document.querySelector("#enable-button");
 const closeButton = document.querySelector("#close-button");
@@ -42,4 +43,5 @@ closeButton.addEventListener("click", () => {
 });
 
 localizeDocument();
+await initTheme();
 await renderConsentState();

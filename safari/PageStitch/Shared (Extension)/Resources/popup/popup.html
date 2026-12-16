@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>PageStitch</title>
+    <link rel="stylesheet" href="../shared/apple-ui.css">
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="topbar">
+        <div class="brand">
+          <img src="../assets/icon-32.png" width="34" height="34" alt="">
+          <div>
+            <strong>PageStitch</strong>
+            <span data-i18n="privateLocal">100% local · no uploads</span>
+          </div>
+        </div>
+        <button class="icon-button" id="settings-button" type="button" data-i18n-title="settings">
+          <svg class="ps-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.25"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+        </button>
+      </header>
+
+      <section id="capture-panel" class="capture-panel" aria-labelledby="capture-heading">
+        <h1 id="capture-heading" data-i18n="capture">Capture</h1>
+        <button class="primary-action capture-action" type="button" data-mode="full">
+          <span class="action-badge" aria-hidden="true">
+            <svg class="ps-icon" viewBox="0 0 24 24">
+              <rect x="5" y="3" width="14" height="18" rx="3"/>
+              <path d="M9 8h6M9 12h6M9 16h4"/>
+            </svg>
+          </span>
+          <span class="action-copy">
+            <strong data-i18n="captureFullPage">Capture full page</strong>
+            <small id="shortcut-hint">Alt + Shift + P</small>
+          </span>
+          <svg class="ps-icon action-chevron" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m9 6 6 6-6 6"/>
+          </svg>
+        </button>
+
+        <div class="secondary-grid">
+          <button class="secondary-action capture-action" type="button" data-mode="visible">
+            <span class="secondary-badge" aria-hidden="true">
+              <svg class="ps-icon" viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="14" rx="3"/>
+                <path d="M8 10h8"/>
+              </svg>
+            </span>
+            <span data-i18n="captureVisible">Capture visible area</span>
+          </button>
+          <button class="secondary-action capture-action" type="button" data-mode="region">
+            <span class="secondary-badge" aria-hidden="true">
+              <svg class="ps-icon" viewBox="0 0 24 24">
+                <path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"/>
+                <rect x="8.5" y="8.5" width="7" height="7" rx="1"/>
+              </svg>
+            </span>
+            <span data-i18n="captureRegion">Select an area</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="status-panel" class="status-panel" hidden aria-live="polite">
+        <div class="status-orbit" aria-hidden="true">
+          <span></span>
+        </div>
+        <strong id="status-title" data-i18n="capturing">Capturing…</strong>
+        <span id="status-detail" data-i18n="preparing">Preparing page…</span>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <button id="cancel-button" class="pill-button" type="button" data-i18n="cancel">Cancel</button>
+      </section>
+
+      <section id="error-panel" class="error-panel" hidden role="alert">
+        <span class="error-mark" aria-hidden="true">
+          <svg class="ps-icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 8v5M12 16.5h.01"/>
+          </svg>
+        </span>
+        <div>
+          <strong data-i18n="captureFailed">Capture failed</strong>
+          <p id="error-message"></p>
+        </div>
+      </section>
+
+      <section class="recent-section" aria-labelledby="recent-heading">
+        <div class="section-heading">
+          <h2 id="recent-heading" data-i18n="openLastCapture">Open last capture</h2>
+          <button id="library-button" class="inline-link" type="button" data-i18n="openLibrary">Open capture library</button>
+        </div>
+        <button id="recent-capture" class="recent-card" type="button" hidden>
+          <span class="thumbnail-wrap">
+            <img id="recent-thumbnail" alt="">
+          </span>
+          <span class="recent-copy">
+            <strong id="recent-title"></strong>
+            <small id="recent-meta"></small>
+          </span>
+          <svg class="ps-icon recent-arrow" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 17 17 7M9 7h8v8"/>
+          </svg>
+        </button>
+        <p id="empty-recent" class="empty-recent" data-i18n="noCaptures">
+          Your latest captures will appear here.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,228 @@
+/* Shared Apple HIG / SwiftUI-inspired design system for PageStitch (Chrome, Opera, Safari) */
+:root {
+  color-scheme: light dark;
+  --ps-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  --ps-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+
+  /* Light palette */
+  --ps-bg: #f5f5f7;
+  --ps-bg-accent: radial-gradient(circle at 92% 0%, rgba(109, 74, 255, 0.12), transparent 36%),
+    radial-gradient(circle at 8% 100%, rgba(18, 184, 200, 0.08), transparent 38%);
+  --ps-surface: #ffffff;
+  --ps-surface-secondary: #f2f2f7;
+  --ps-surface-elevated: rgba(255, 255, 255, 0.78);
+  --ps-glass: rgba(255, 255, 255, 0.72);
+  --ps-glass-strong: rgba(255, 255, 255, 0.86);
+  --ps-glass-border: rgba(15, 23, 42, 0.09);
+  --ps-separator: rgba(60, 60, 67, 0.14);
+  --ps-ink: #1d1d1f;
+  --ps-ink-secondary: #515154;
+  --ps-ink-tertiary: #6e6e73;
+
+  --ps-accent: #6d4aff;
+  --ps-accent-hover: #5b38ee;
+  --ps-accent-soft: rgba(109, 74, 255, 0.12);
+  --ps-cyan: #0ea5c6;
+  --ps-teal: #0f766e;
+  --ps-danger: #d92d50;
+  --ps-danger-soft: rgba(217, 45, 80, 0.11);
+  --ps-success: #16a34a;
+
+  --ps-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --ps-shadow-md: 0 8px 28px rgba(15, 23, 42, 0.09), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --ps-shadow-lg: 0 22px 60px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(0, 0, 0, 0.06);
+
+  --ps-radius-sm: 10px;
+  --ps-radius-md: 14px;
+  --ps-radius-lg: 20px;
+  --ps-radius-xl: 26px;
+  --ps-radius-pill: 999px;
+
+  --ps-focus-ring: 0 0 0 3px rgba(109, 74, 255, 0.34);
+
+  font-family: var(--ps-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ps-bg: #0c0e14;
+    --ps-bg-accent: radial-gradient(circle at 92% 0%, rgba(130, 104, 255, 0.18), transparent 40%),
+      radial-gradient(circle at 8% 100%, rgba(34, 211, 238, 0.1), transparent 40%);
+    --ps-surface: #171a23;
+    --ps-surface-secondary: #1e2230;
+    --ps-surface-elevated: rgba(28, 32, 44, 0.8);
+    --ps-glass: rgba(24, 27, 37, 0.76);
+    --ps-glass-strong: rgba(26, 30, 41, 0.9);
+    --ps-glass-border: rgba(255, 255, 255, 0.11);
+    --ps-separator: rgba(255, 255, 255, 0.11);
+    --ps-ink: #f5f5f7;
+    --ps-ink-secondary: #b4b9c8;
+    --ps-ink-tertiary: #8a91a4;
+
+    --ps-accent: #8268ff;
+    --ps-accent-hover: #9680ff;
+    --ps-accent-soft: rgba(130, 104, 255, 0.2);
+    --ps-cyan: #34d4e8;
+    --ps-teal: #2dd4bf;
+    --ps-danger: #ff6b85;
+    --ps-danger-soft: rgba(255, 107, 133, 0.16);
+    --ps-success: #34d399;
+
+    --ps-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24), 0 6px 16px rgba(0, 0, 0, 0.24);
+    --ps-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --ps-shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --ps-focus-ring: 0 0 0 3px rgba(130, 104, 255, 0.42);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ps-bg: #0c0e14;
+  --ps-bg-accent: radial-gradient(circle at 92% 0%, rgba(130, 104, 255, 0.18), transparent 40%),
+    radial-gradient(circle at 8% 100%, rgba(34, 211, 238, 0.1), transparent 40%);
+  --ps-surface: #171a23;
+  --ps-surface-secondary: #1e2230;
+  --ps-surface-elevated: rgba(28, 32, 44, 0.8);
+  --ps-glass: rgba(24, 27, 37, 0.76);
+  --ps-glass-strong: rgba(26, 30, 41, 0.9);
+  --ps-glass-border: rgba(255, 255, 255, 0.11);
+  --ps-separator: rgba(255, 255, 255, 0.11);
+  --ps-ink: #f5f5f7;
+  --ps-ink-secondary: #b4b9c8;
+  --ps-ink-tertiary: #8a91a4;
+
+  --ps-accent: #8268ff;
+  --ps-accent-hover: #9680ff;
+  --ps-accent-soft: rgba(130, 104, 255, 0.2);
+  --ps-cyan: #34d4e8;
+  --ps-teal: #2dd4bf;
+  --ps-danger: #ff6b85;
+  --ps-danger-soft: rgba(255, 107, 133, 0.16);
+  --ps-success: #34d399;
+
+  --ps-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24), 0 6px 16px rgba(0, 0, 0, 0.24);
+  --ps-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --ps-shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --ps-focus-ring: 0 0 0 3px rgba(130, 104, 255, 0.42);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: none;
+  box-shadow: var(--ps-focus-ring);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.ps-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ps-glass {
+  background: var(--ps-glass);
+  border: 1px solid var(--ps-glass-border);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+}
+
+.ps-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 44px;
+  height: 26px;
+  flex-shrink: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ps-separator);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.ps-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ps-switch:checked {
+  background: var(--ps-accent);
+}
+
+.ps-switch:checked::after {
+  transform: translateX(18px);
+}
+
+.ps-toast {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: max(22px, calc(env(safe-area-inset-bottom, 0px) + 16px));
+  padding: 10px 16px;
+  border: 1px solid var(--ps-glass-border);
+  border-radius: var(--ps-radius-pill);
+  background: var(--ps-glass-strong);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+  box-shadow: var(--ps-shadow-md);
+  color: var(--ps-ink);
+  font-size: 13px;
+  font-weight: 600;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+
+.ps-toast[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

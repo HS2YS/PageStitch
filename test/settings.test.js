@@ -66,3 +66,55 @@ test("settings fall back to local storage when sync is unsupported", async (cont
   assert.equal(updated.format, "jpeg");
   assert.equal("unsupported" in updated, false);
 });
+
+test("Safari settings sync with native App Group via sendNativeMessage", async (context) => {
+  context.after(() => {
+    delete globalThis.chrome;
+  });
+
+  let localStore = {};
+  let nativeStore = {
+    settings: { format: "pdf", theme: "dark" },
+    updatedAt: 500
+  };
+  let pushedPayload = null;
+
+  globalThis.chrome = {
+    runtime: {
+      getURL() {
+        return "safari-web-extension://1234/";
+      },
+      async sendNativeMessage(_appId, payload) {
+        if (payload.command === "getSettings") {
+          return { ok: true, ...nativeStore };
+        }
+        if (payload.command === "setSettings") {
+          pushedPayload = payload;
+          nativeStore = { settings: payload.settings, updatedAt: payload.updatedAt };
+          return { ok: true };
+        }
+        return { ok: false };
+      }
+    },
+    storage: {
+      local: {
+        async get(defaults) {
+          return { ...defaults, ...localStore };
+        },
+        async set(values) {
+          localStore = { ...localStore, ...values };
+        }
+      }
+    }
+  };
+
+  const pulled = await getSettings();
+  assert.equal(pulled.format, "pdf");
+  assert.equal(pulled.theme, "dark");
+
+  const updated = await setSettings({ theme: "light", format: "jpeg" });
+  assert.equal(updated.theme, "light");
+  assert.equal(updated.format, "jpeg");
+  assert.equal(pushedPayload.settings.theme, "light");
+  assert.equal(pushedPayload.settings.format, "jpeg");
+});

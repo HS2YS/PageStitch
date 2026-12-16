@@ -19,10 +19,10 @@ export function normalizeRegion(region, width, height) {
   return normalized;
 }
 
-export function maximumPartHeight(width) {
+export function maximumPartHeight(width, maxCanvasArea = MAX_SINGLE_CANVAS_AREA) {
   return Math.max(
     1,
-    Math.min(MAX_SINGLE_CANVAS_HEIGHT, Math.floor(MAX_SINGLE_CANVAS_AREA / width))
+    Math.min(MAX_SINGLE_CANVAS_HEIGHT, Math.floor(maxCanvasArea / width))
   );
 }
 

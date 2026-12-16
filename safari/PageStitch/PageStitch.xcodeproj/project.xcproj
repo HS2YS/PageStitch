@@ -1,0 +1,540 @@
+{
+  "default-configuration": "Release",
+  "configurations": [
+    "Debug",
+    "Release",
+  ],
+  "localizations": {
+    "development": "en",
+    "supported": [
+      "Base",
+      "ru",
+    ],
+  },
+  "files": [
+    {
+      "kind": "group",
+      "path": "../Config",
+      "children": [
+        { "path": "Base.xcconfig" },
+      ],
+    }, {
+      "kind": "group",
+      "path": "Shared (Core)",
+      "children": [
+        {
+          "path": "PageStitchConfig.swift",
+          "target-membership": [
+            "PageStitch (iOS)/compile-sources",
+            "PageStitch (macOS)/compile-sources",
+            "PageStitch Extension (iOS)/compile-sources",
+            "PageStitch Extension (macOS)/compile-sources",
+          ],
+        }, {
+          "path": "PageStitchSettings.swift",
+          "target-membership": [
+            "PageStitch (iOS)/compile-sources",
+            "PageStitch (macOS)/compile-sources",
+            "PageStitch Extension (iOS)/compile-sources",
+            "PageStitch Extension (macOS)/compile-sources",
+          ],
+        }, {
+          "path": "SavedCapture.swift",
+          "target-membership": [
+            "PageStitch (iOS)/compile-sources",
+            "PageStitch (macOS)/compile-sources",
+            "PageStitch Extension (iOS)/compile-sources",
+            "PageStitch Extension (macOS)/compile-sources",
+          ],
+        }, {
+          "path": "AppGroupCaptureStore.swift",
+          "target-membership": [
+            "PageStitch (iOS)/compile-sources",
+            "PageStitch (macOS)/compile-sources",
+            "PageStitch Extension (iOS)/compile-sources",
+            "PageStitch Extension (macOS)/compile-sources",
+          ],
+        }, {
+          "path": "NativeMessageRouter.swift",
+          "target-membership": [
+            "PageStitch (iOS)/compile-sources",
+            "PageStitch (macOS)/compile-sources",
+            "PageStitch Extension (iOS)/compile-sources",
+            "PageStitch Extension (macOS)/compile-sources",
+          ],
+        },
+      ],
+    }, {
+      "kind": "group",
+      "path": "Shared (App)",
+      "children": [
+        {
+          "path": "PageStitchApp.swift",
+          "target-membership": [
+            "PageStitch (iOS)/compile-sources",
+            "PageStitch (macOS)/compile-sources",
+          ],
+        }, {
+          "path": "AppModel.swift",
+          "target-membership": [
+            "PageStitch (iOS)/compile-sources",
+            "PageStitch (macOS)/compile-sources",
+          ],
+        }, {
+          "path": "GlassDesignSystem.swift",
+          "target-membership": [
+            "PageStitch (iOS)/compile-sources",
+            "PageStitch (macOS)/compile-sources",
+          ],
+        }, {
+          "path": "RootView.swift",
+          "target-membership": [
+            "PageStitch (iOS)/compile-sources",
+            "PageStitch (macOS)/compile-sources",
+          ],
+        }, {
+          "path": "OverviewView.swift",
+          "target-membership": [
+            "PageStitch (iOS)/compile-sources",
+            "PageStitch (macOS)/compile-sources",
+          ],
+        }, {
+          "path": "CapturesGalleryView.swift",
+          "target-membership": [
+            "PageStitch (iOS)/compile-sources",
+            "PageStitch (macOS)/compile-sources",
+          ],
+        }, {
+          "path": "CaptureDetailView.swift",
+          "target-membership": [
+            "PageStitch (iOS)/compile-sources",
+            "PageStitch (macOS)/compile-sources",
+          ],
+        }, {
+          "path": "SettingsView.swift",
+          "target-membership": [
+            "PageStitch (iOS)/compile-sources",
+            "PageStitch (macOS)/compile-sources",
+          ],
+        }, {
+          "path": "PrivacyView.swift",
+          "target-membership": [
+            "PageStitch (iOS)/compile-sources",
+            "PageStitch (macOS)/compile-sources",
+          ],
+        }, {
+          "path": "Assets.xcassets",
+          "target-membership": [
+            "PageStitch (iOS)/resources",
+            "PageStitch (macOS)/resources",
+          ],
+        }, {
+          "path": "Localizable.xcstrings",
+          "target-membership": [
+            "PageStitch (iOS)/resources",
+            "PageStitch (macOS)/resources",
+          ],
+        }, {
+          "path": "PrivacyInfo.xcprivacy",
+          "target-membership": [
+            "PageStitch (iOS)/resources",
+            "PageStitch (macOS)/resources",
+          ],
+        },
+      ],
+    }, {
+      "kind": "group",
+      "path": "Shared (Extension)",
+      "children": [
+        {
+          "kind": "group",
+          "path": "<PROJECT>/Shared (Extension)",
+          "name": "Resources",
+          "children": [
+            {
+              "path": "Resources/background",
+              "target-membership": [
+                "PageStitch Extension (iOS)/resources",
+                "PageStitch Extension (macOS)/resources",
+              ],
+            }, {
+              "path": "Resources/options",
+              "target-membership": [
+                "PageStitch Extension (iOS)/resources",
+                "PageStitch Extension (macOS)/resources",
+              ],
+            }, {
+              "path": "Resources/popup",
+              "target-membership": [
+                "PageStitch Extension (iOS)/resources",
+                "PageStitch Extension (macOS)/resources",
+              ],
+            }, {
+              "path": "Resources/LICENSE",
+              "target-membership": [
+                "PageStitch Extension (iOS)/resources",
+                "PageStitch Extension (macOS)/resources",
+              ],
+            }, {
+              "path": "Resources/content",
+              "target-membership": [
+                "PageStitch Extension (iOS)/resources",
+                "PageStitch Extension (macOS)/resources",
+              ],
+            }, {
+              "path": "Resources/library",
+              "target-membership": [
+                "PageStitch Extension (iOS)/resources",
+                "PageStitch Extension (macOS)/resources",
+              ],
+            }, {
+              "path": "Resources/shared",
+              "target-membership": [
+                "PageStitch Extension (iOS)/resources",
+                "PageStitch Extension (macOS)/resources",
+              ],
+            }, {
+              "path": "Resources/manifest.json",
+              "target-membership": [
+                "PageStitch Extension (iOS)/resources",
+                "PageStitch Extension (macOS)/resources",
+              ],
+            }, {
+              "path": "Resources/_locales",
+              "target-membership": [
+                "PageStitch Extension (iOS)/resources",
+                "PageStitch Extension (macOS)/resources",
+              ],
+            }, {
+              "path": "Resources/assets",
+              "target-membership": [
+                "PageStitch Extension (iOS)/resources",
+                "PageStitch Extension (macOS)/resources",
+              ],
+            }, {
+              "path": "Resources/editor",
+              "target-membership": [
+                "PageStitch Extension (iOS)/resources",
+                "PageStitch Extension (macOS)/resources",
+              ],
+            }, {
+              "path": "Resources/onboarding",
+              "target-membership": [
+                "PageStitch Extension (iOS)/resources",
+                "PageStitch Extension (macOS)/resources",
+              ],
+            },
+          ],
+        }, {
+          "path": "SafariWebExtensionHandler.swift",
+          "target-membership": [
+            "PageStitch Extension (iOS)/compile-sources",
+            "PageStitch Extension (macOS)/compile-sources",
+          ],
+        }, {
+          "path": "PrivacyInfo.xcprivacy",
+          "target-membership": [
+            "PageStitch Extension (iOS)/resources",
+            "PageStitch Extension (macOS)/resources",
+          ],
+        },
+      ],
+    }, {
+      "kind": "group",
+      "path": "iOS (App)",
+      "children": [
+        { "path": "Info.plist" },
+        { "path": "PageStitch_iOS.entitlements" },
+      ],
+    }, {
+      "kind": "group",
+      "path": "macOS (App)",
+      "children": [
+        { "path": "Info.plist" },
+        { "path": "PageStitch_macOS.entitlements" },
+      ],
+    }, {
+      "kind": "group",
+      "path": "iOS (Extension)",
+      "children": [
+        { "path": "Info.plist" },
+        { "path": "PageStitch_Extension_iOS.entitlements" },
+      ],
+    }, {
+      "kind": "group",
+      "path": "macOS (Extension)",
+      "children": [
+        { "path": "Info.plist" },
+        { "path": "PageStitch_Extension_macOS.entitlements" },
+      ],
+    }, {
+      "kind": "group",
+      "name": "Products",
+      "children": [
+        { "path": "<PRODUCTS>/PageStitch.app", "id": "18F58B6630D15BCC00C5DD30", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/PageStitch.app", "id": "18F58B7830D15BCC00C5DD30", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/PageStitch Extension.appex", "id": "18F58B8430D15BCC00C5DD30", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "PageStitch (iOS)/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
+        { "path": "<PRODUCTS>/PageStitch Extension.appex", "id": "18F58B8E30D15BCC00C5DD30", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "PageStitch (macOS)/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
+      ],
+    },
+  ],
+  "targets": [
+    {
+      "name": "PageStitch (iOS)",
+      "id": "18F58B6530D15BCC00C5DD30",
+      "product": "id:18F58B6630D15BCC00C5DD30",
+      "product-type": "application",
+      "dependencies": [
+        "PageStitch Extension (iOS)",
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+        {
+          "kind": "copy",
+          "name": "Embed Foundation Extensions",
+          "bundle-base-path": "plugins-directory",
+        },
+      ],
+      "build-settings": {
+        "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+        "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
+        "CODE_SIGN_ENTITLEMENTS": "iOS (App)/PageStitch_iOS.entitlements",
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "iOS (App)/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "PageStitch",
+        "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
+        "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
+        "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
+        "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+        "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad": "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+        "IPHONEOS_DEPLOYMENT_TARGET": "17.0",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/Frameworks",
+        ],
+        "MARKETING_VERSION": "0.5.0",
+        "OTHER_LDFLAGS": [
+          "-framework",
+          "SafariServices",
+        ],
+        "PRODUCT_BUNDLE_IDENTIFIER": "$(APP_BUNDLE_IDENTIFIER)",
+        "PRODUCT_NAME": "PageStitch",
+        "SDKROOT": "iphoneos",
+        "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+        "SWIFT_VERSION": "5.0",
+        "TARGETED_DEVICE_FAMILY": "1,2",
+        "VALIDATE_PRODUCT[config=Release]": "YES",
+      },
+    }, {
+      "name": "PageStitch (macOS)",
+      "id": "18F58B7730D15BCC00C5DD30",
+      "product": "id:18F58B7830D15BCC00C5DD30",
+      "product-type": "application",
+      "dependencies": [
+        "PageStitch Extension (macOS)",
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+        {
+          "kind": "copy",
+          "name": "Embed Foundation Extensions",
+          "bundle-base-path": "plugins-directory",
+        },
+      ],
+      "build-settings": {
+        "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+        "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
+        "CODE_SIGN_ENTITLEMENTS": "macOS (App)/PageStitch_macOS.entitlements",
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "ENABLE_APP_SANDBOX": "YES",
+        "ENABLE_HARDENED_RUNTIME": "YES",
+        "ENABLE_OUTGOING_NETWORK_CONNECTIONS": "NO",
+        "ENABLE_USER_SELECTED_FILES": "readwrite",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "macOS (App)/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "PageStitch",
+        "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.productivity",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/../Frameworks",
+        ],
+        "MACOSX_DEPLOYMENT_TARGET": "14.0",
+        "MARKETING_VERSION": "0.5.0",
+        "OTHER_LDFLAGS": [
+          "-framework",
+          "SafariServices",
+        ],
+        "PRODUCT_BUNDLE_IDENTIFIER": "$(APP_BUNDLE_IDENTIFIER)",
+        "PRODUCT_NAME": "PageStitch",
+        "REGISTER_APP_GROUPS": "YES",
+        "SDKROOT": "macosx",
+        "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+        "SWIFT_VERSION": "5.0",
+      },
+    }, {
+      "name": "PageStitch Extension (iOS)",
+      "id": "18F58B8330D15BCC00C5DD30",
+      "product": "id:18F58B8430D15BCC00C5DD30",
+      "product-type": "app-extension",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "build-settings": {
+        "CODE_SIGN_ENTITLEMENTS": "iOS (Extension)/PageStitch_Extension_iOS.entitlements",
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "iOS (Extension)/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "PageStitch Extension",
+        "INFOPLIST_KEY_NSHumanReadableCopyright": "",
+        "IPHONEOS_DEPLOYMENT_TARGET": "17.0",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/Frameworks",
+          "@executable_path/../../Frameworks",
+        ],
+        "MARKETING_VERSION": "0.5.0",
+        "OTHER_LDFLAGS": [
+          "-framework",
+          "SafariServices",
+        ],
+        "PRODUCT_BUNDLE_IDENTIFIER": "$(EXTENSION_BUNDLE_IDENTIFIER)",
+        "PRODUCT_NAME": "PageStitch Extension",
+        "SDKROOT": "iphoneos",
+        "SKIP_INSTALL": "YES",
+        "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+        "SWIFT_VERSION": "5.0",
+        "TARGETED_DEVICE_FAMILY": "1,2",
+        "VALIDATE_PRODUCT[config=Release]": "YES",
+      },
+    }, {
+      "name": "PageStitch Extension (macOS)",
+      "id": "18F58B8D30D15BCC00C5DD30",
+      "product": "id:18F58B8E30D15BCC00C5DD30",
+      "product-type": "app-extension",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "build-settings": {
+        "CODE_SIGN_ENTITLEMENTS": "macOS (Extension)/PageStitch_Extension_macOS.entitlements",
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "ENABLE_APP_SANDBOX": "YES",
+        "ENABLE_HARDENED_RUNTIME": "YES",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "macOS (Extension)/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "PageStitch Extension",
+        "INFOPLIST_KEY_NSHumanReadableCopyright": "",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/../Frameworks",
+          "@executable_path/../../../../Frameworks",
+        ],
+        "MACOSX_DEPLOYMENT_TARGET": "14.0",
+        "MARKETING_VERSION": "0.5.0",
+        "OTHER_LDFLAGS": [
+          "-framework",
+          "SafariServices",
+        ],
+        "PRODUCT_BUNDLE_IDENTIFIER": "$(EXTENSION_BUNDLE_IDENTIFIER)",
+        "PRODUCT_NAME": "PageStitch Extension",
+        "REGISTER_APP_GROUPS": "YES",
+        "SDKROOT": "macosx",
+        "SKIP_INSTALL": "YES",
+        "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+        "SWIFT_VERSION": "5.0",
+      },
+    },
+  ],
+  "build-settings": {
+    "ALWAYS_SEARCH_USER_PATHS": "NO",
+    "APP_BUNDLE_IDENTIFIER": "com.pagestitch.PageStitch",
+    "APP_GROUP_IDENTIFIER[sdk=iphoneos*]": "group.$(APP_BUNDLE_IDENTIFIER)",
+    "APP_GROUP_IDENTIFIER[sdk=iphonesimulator*]": "group.$(APP_BUNDLE_IDENTIFIER)",
+    "APP_GROUP_IDENTIFIER[sdk=macosx*]": "$(TeamIdentifierPrefix)group.$(APP_BUNDLE_IDENTIFIER)",
+    "ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS": "YES",
+    "CLANG_ANALYZER_NONNULL": "YES",
+    "CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION": "YES_AGGRESSIVE",
+    "CLANG_CXX_LANGUAGE_STANDARD": "gnu++20",
+    "CLANG_ENABLE_MODULES": "YES",
+    "CLANG_ENABLE_OBJC_ARC": "YES",
+    "CLANG_ENABLE_OBJC_WEAK": "YES",
+    "CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING": "YES",
+    "CLANG_WARN_BOOL_CONVERSION": "YES",
+    "CLANG_WARN_COMMA": "YES",
+    "CLANG_WARN_CONSTANT_CONVERSION": "YES",
+    "CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS": "YES",
+    "CLANG_WARN_DIRECT_OBJC_ISA_USAGE": "YES_ERROR",
+    "CLANG_WARN_DOCUMENTATION_COMMENTS": "YES",
+    "CLANG_WARN_EMPTY_BODY": "YES",
+    "CLANG_WARN_ENUM_CONVERSION": "YES",
+    "CLANG_WARN_INFINITE_RECURSION": "YES",
+    "CLANG_WARN_INT_CONVERSION": "YES",
+    "CLANG_WARN_NON_LITERAL_NULL_CONVERSION": "YES",
+    "CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF": "YES",
+    "CLANG_WARN_OBJC_LITERAL_CONVERSION": "YES",
+    "CLANG_WARN_OBJC_ROOT_CLASS": "YES_ERROR",
+    "CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER": "YES",
+    "CLANG_WARN_RANGE_LOOP_ANALYSIS": "YES",
+    "CLANG_WARN_STRICT_PROTOTYPES": "YES",
+    "CLANG_WARN_SUSPICIOUS_MOVE": "YES",
+    "CLANG_WARN_UNGUARDED_AVAILABILITY": "YES_AGGRESSIVE",
+    "CLANG_WARN_UNREACHABLE_CODE": "YES",
+    "CLANG_WARN__DUPLICATE_METHOD_MATCH": "YES",
+    "COPY_PHASE_STRIP": "NO",
+    "DEBUG_INFORMATION_FORMAT[config=Debug]": "dwarf",
+    "DEBUG_INFORMATION_FORMAT[config=Release]": "dwarf-with-dsym",
+    "ENABLE_NS_ASSERTIONS[config=Release]": "NO",
+    "ENABLE_STRICT_OBJC_MSGSEND": "YES",
+    "ENABLE_TESTABILITY[config=Debug]": "YES",
+    "ENABLE_USER_SCRIPT_SANDBOXING": "YES",
+    "EXTENSION_BUNDLE_IDENTIFIER": "$(APP_BUNDLE_IDENTIFIER).Extension",
+    "GCC_C_LANGUAGE_STANDARD": "gnu17",
+    "GCC_DYNAMIC_NO_PIC[config=Debug]": "NO",
+    "GCC_NO_COMMON_BLOCKS": "YES",
+    "GCC_OPTIMIZATION_LEVEL[config=Debug]": "0",
+    "GCC_PREPROCESSOR_DEFINITIONS[config=Debug]": [
+      "DEBUG=1",
+      "$(inherited)",
+    ],
+    "GCC_WARN_64_TO_32_BIT_CONVERSION": "YES",
+    "GCC_WARN_ABOUT_RETURN_TYPE": "YES_ERROR",
+    "GCC_WARN_UNDECLARED_SELECTOR": "YES",
+    "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
+    "GCC_WARN_UNUSED_FUNCTION": "YES",
+    "GCC_WARN_UNUSED_VARIABLE": "YES",
+    "LOCALIZATION_PREFERS_STRING_CATALOGS": "YES",
+    "MTL_ENABLE_DEBUG_INFO[config=Debug]": "INCLUDE_SOURCE",
+    "MTL_ENABLE_DEBUG_INFO[config=Release]": "NO",
+    "MTL_FAST_MATH": "YES",
+    "ONLY_ACTIVE_ARCH[config=Debug]": "YES",
+    "SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Debug]": "DEBUG $(inherited)",
+    "SWIFT_COMPILATION_MODE[config=Release]": "wholemodule",
+    "SWIFT_OPTIMIZATION_LEVEL[config=Debug]": "-Onone",
+  },
+  "last-upgrade": "27.2",
+  "last-swift-update": "27.2",
+}

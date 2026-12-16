@@ -2,8 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title data-i18n="privacySetupTitle">Before your first capture</title>
+    <link rel="stylesheet" href="../shared/apple-ui.css">
     <link rel="stylesheet" href="onboarding.css">
   </head>
   <body>
@@ -27,21 +28,35 @@
 
         <div class="data-grid">
           <article>
-            <span class="step" aria-hidden="true">01</span>
+            <span class="step-badge" aria-hidden="true">
+              <svg class="ps-icon" viewBox="0 0 24 24">
+                <rect x="4" y="4" width="16" height="16" rx="4"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </span>
             <h2 data-i18n="privacyLocalTitle">Processed in your browser</h2>
             <p data-i18n="privacyLocalCopy">
               Screenshots are assembled and edited locally. Nothing is sent to PageStitch or another server.
             </p>
           </article>
           <article>
-            <span class="step" aria-hidden="true">02</span>
+            <span class="step-badge" aria-hidden="true">
+              <svg class="ps-icon" viewBox="0 0 24 24">
+                <path d="M12 3 5 6v6c0 5 3.5 8.5 7 9 3.5-.5 7-4 7-9V6l-7-3Z"/>
+              </svg>
+            </span>
             <h2 data-i18n="privacyStoredTitle">Saved under your control</h2>
             <p data-i18n="privacyStoredCopy">
               Captures, page titles, URLs, and annotations stay in local history until you delete them or the history limit removes them.
             </p>
           </article>
           <article>
-            <span class="step" aria-hidden="true">03</span>
+            <span class="step-badge" aria-hidden="true">
+              <svg class="ps-icon" viewBox="0 0 24 24">
+                <path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6"/>
+                <path d="M17 3v4h-4M7 21v-4h4"/>
+              </svg>
+            </span>
             <h2 data-i18n="privacySettingsTitle">Settings may sync</h2>
             <p data-i18n="privacySettingsCopy">
               Non-sensitive preferences may sync through your browser account when browser sync is available.
